@@ -278,6 +278,8 @@ h3 { font-size: 1em; color: #aaa; letter-spacing: 1px; text-transform: uppercase
 .game-card.imposter .game-card-desc { color: #b08ad4; }
 .game-card.werwolf-card { background: linear-gradient(135deg, #1e0e0e, #0c0408); border: 1px solid #5a1a1a; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
 .game-card.werwolf-card .game-card-desc { color: #b08060; }
+.game-card.racerbane-card { background: linear-gradient(135deg, #1c1508, #0d0a04); border: 1px solid #4a3010; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+.game-card.racerbane-card .game-card-desc { color: #c89228; }
 
 /* keep old game-btn for any remaining usage */
 .game-btn {
@@ -720,6 +722,129 @@ body.werwolf .player-entry input { background:#0c0e18; border-color:#2a2d45; col
 .text-center { text-align: center; }
 .mt8 { margin-top: 8px; }
 .row { display: flex; gap: 8px; }
+
+/* ══════════════════════════════════════════════
+   RACERBANE THEME
+   ══════════════════════════════════════════════ */
+body.racerbane{
+  --rb-bg:#0d0b08;--rb-panel:#1c1710;--rb-line:#3a2d18;--rb-text:#f2e8c8;
+  --rb-mut:#8a7a58;--rb-acc:#c89228;--rb-red:#8b1f1f;--rb-ok:#3d7a45;
+  --rb-track:#1e1a12;--rb-infield:#182e1c;
+  background:var(--rb-bg);color:var(--rb-text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+#racerbane{padding:0;gap:0;overflow:hidden}
+#racerbane #app{flex:1;min-height:0}
+body.racerbane .wrap{max-width:520px;margin:0 auto;padding:14px 14px 48px}
+body.racerbane h1{font-size:30px;margin:6px 0 0;letter-spacing:1px;font-style:italic;
+  color:var(--rb-acc);text-shadow:0 0 24px rgba(200,146,40,.45);
+  text-align:left;font-variant:normal}
+body.racerbane h2{font-size:20px;margin:6px 0 10px;color:var(--rb-text);text-align:left}
+body.racerbane .flag{
+  height:8px;border-radius:3px;margin:4px 0 8px;
+  background:repeating-linear-gradient(90deg,
+    var(--rb-acc) 0,var(--rb-acc) 10px,#3a2d18 10px,#3a2d18 14px,
+    #7a1818 14px,#7a1818 24px,#3a2d18 24px,#3a2d18 28px);
+  opacity:.8}
+body.racerbane .mut{color:var(--rb-mut);font-size:14px;line-height:1.45}
+body.racerbane .panel{
+  background:linear-gradient(160deg,#231c0f 0%,#19140b 100%);
+  border:1px solid var(--rb-line);border-radius:14px;padding:14px;margin:12px 0;
+  box-shadow:inset 0 1px 0 rgba(200,146,40,.08)}
+body.racerbane button{font:inherit;border:0;border-radius:12px;padding:13px 16px;
+  font-weight:700;cursor:pointer;color:#0d0b08;background:var(--rb-acc);height:auto;
+  letter-spacing:normal;transition:none;width:auto}
+body.racerbane button.sec{background:#2c2518;color:var(--rb-text);border:1px solid var(--rb-line)}
+body.racerbane button.lie{background:var(--rb-red);color:var(--rb-text)}
+body.racerbane button.ghost{background:transparent;color:var(--rb-mut);font-weight:500;padding:8px}
+body.racerbane button.big{width:100%;font-size:18px;padding:16px}
+body.racerbane button:active{transform:scale(.97)}
+body.racerbane input{font:inherit;width:100%;padding:11px 12px;border-radius:10px;
+  border:1px solid var(--rb-line);background:#100e0a;color:var(--rb-text);margin:4px 0;height:auto}
+body.racerbane input::placeholder{color:var(--rb-mut)}
+body.racerbane .row{display:flex;align-items:center;gap:10px}
+body.racerbane .between{justify-content:space-between}
+body.racerbane .step{display:flex;align-items:center;gap:8px}
+body.racerbane .step button{width:42px;height:42px;padding:0;font-size:22px;background:#2c2518;color:var(--rb-text)}
+body.racerbane .step b{min-width:28px;text-align:center;font-size:20px}
+/* ── Playing Cards ── */
+body.racerbane .card{aspect-ratio:5/7;border-radius:9px;position:relative;user-select:none;
+  background:initial;padding:initial;border:initial}
+body.racerbane .back{
+  background:repeating-conic-gradient(#6e1818 0 25%,#4a0f0f 0 50%) 0 0/12px 12px;
+  border:3px solid var(--rb-acc);box-shadow:0 2px 8px #0009}
+body.racerbane .face{background:#fff;color:#151515;border:1px solid #ddd;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px #0007}
+body.racerbane .face .r{font-weight:800;font-size:clamp(20px,7vw,32px);line-height:1}
+body.racerbane .face .s{font-size:clamp(18px,6vw,28px);line-height:1.1}
+body.racerbane .face .c1,.face .c2{position:absolute;font-size:12px;font-weight:700;
+  line-height:1;text-align:center}
+body.racerbane .face .c1{top:5px;left:6px}
+body.racerbane .face .c2{bottom:5px;right:6px;transform:rotate(180deg)}
+body.racerbane .red{color:#d0141b}
+body.racerbane .badge{
+  position:absolute;top:-9px;right:-7px;background:var(--rb-bg);color:var(--rb-acc);
+  border:2px solid var(--rb-acc);border-radius:20px;font-size:11px;font-weight:800;
+  min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+  padding:0 5px;white-space:nowrap;box-shadow:0 0 6px rgba(200,146,40,.35)}
+body.racerbane .next{
+  outline:3px solid var(--rb-acc);outline-offset:3px;
+  animation:rb-pulse 1.2s infinite;box-shadow:0 0 14px rgba(200,146,40,.55)}
+@keyframes rb-pulse{50%{outline-color:transparent;box-shadow:none}}
+body.racerbane .flip{animation:rb-flip .45s ease}
+@keyframes rb-flip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+/* ── Board ── */
+body.racerbane .hand{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+body.racerbane .board{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:14px;position:relative;
+  border-radius:36% 36% 36% 36% / 10% 10% 10% 10%;
+  background:
+    linear-gradient(to bottom,
+      transparent 0%,transparent 12%,rgba(255,255,255,.05) 12.5%,rgba(255,255,255,.05) 13%,
+      transparent 13.5%,transparent 83%,rgba(255,255,255,.05) 83.5%,rgba(255,255,255,.05) 84%,
+      transparent 84.5%),
+    linear-gradient(to right,
+      var(--rb-track) 0%,var(--rb-track) 23%,rgba(255,255,255,.04) 23.5%,
+      rgba(255,255,255,.04) 24%,var(--rb-infield) 24.5%,var(--rb-infield) 75.5%,
+      rgba(255,255,255,.04) 76%,rgba(255,255,255,.04) 76.5%,var(--rb-track) 77%),
+    var(--rb-track);
+  border:3px solid rgba(200,146,40,.3);
+  box-shadow:0 8px 32px rgba(0,0,0,.7),inset 0 0 60px rgba(0,0,0,.5),
+    inset 0 0 0 5px rgba(255,255,255,.03)}
+body.racerbane .board::before{content:'⚑';position:absolute;top:4px;left:10px;
+  font-size:13px;color:var(--rb-acc);opacity:.6;pointer-events:none;z-index:1}
+body.racerbane .mid{}
+body.racerbane .mid .back,body.racerbane .mid .face{
+  box-shadow:0 0 10px rgba(200,146,40,.4),0 2px 8px #0009}
+body.racerbane .mid .badge{background:#182e1c;border-color:#c89228;color:#c89228}
+/* ── Modals ── */
+body.racerbane .players{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.racerbane .players button{background:#2c2518;color:var(--rb-text);font-weight:600;
+  padding:12px 8px;border:1px solid var(--rb-line)}
+body.racerbane .overlay{position:fixed;inset:0;background:#000c;
+  display:flex;align-items:flex-end;justify-content:center;z-index:9}
+body.racerbane .sheet{
+  background:linear-gradient(180deg,#231c0f,#19140b);
+  width:100%;max-width:520px;border-radius:18px 18px 0 0;
+  padding:18px 16px 26px;max-height:88vh;overflow:auto;
+  border-top:2px solid rgba(200,146,40,.25)}
+body.racerbane .ok{color:var(--rb-ok)}
+body.racerbane .bad{color:var(--rb-red)}
+body.racerbane .mini{display:grid;grid-template-columns:repeat(4,52px);gap:6px;margin:6px 0 4px}
+body.racerbane .mini .r{font-size:17px}
+body.racerbane .mini .s{font-size:15px}
+body.racerbane .mini .c1,body.racerbane .mini .c2{display:none}
+body.racerbane .hit{outline:3px solid var(--rb-ok);outline-offset:2px}
+/* ── Game layout ── */
+body.racerbane .game-board-wrap{flex:1;min-height:0;overflow:hidden;position:relative}
+body.racerbane .game-board-wrap .board{
+  position:absolute;inset:0;height:auto;
+  grid-template-rows:repeat(6,1fr);gap:5px;padding:10px}
+body.racerbane .game-board-wrap .board .card{aspect-ratio:auto;width:100%;height:100%}
+body.racerbane .game-board-wrap .mid{align-self:auto}
+body.racerbane .game-board-wrap .board .face .r{font-size:clamp(13px,4.5vw,20px)}
+body.racerbane .game-board-wrap .board .face .s{font-size:clamp(11px,4vw,17px)}
 </style>
 </head>
 <body>
@@ -794,7 +919,23 @@ body.werwolf .player-entry input { background:#0c0e18; border-color:#2a2d45; col
       <div class="game-card-arrow">›</div>
     </div>
   </button>
+  <button class="game-card racerbane-card" onclick="gotoRacerbane()">
+    <div class="game-card-inner">
+      <div class="game-card-icon">🏎️</div>
+      <div class="game-card-text">
+        <div class="game-card-name">RACERBANE</div>
+        <div class="game-card-desc">Kartenrennspiel · 2–9 Spieler</div>
+      </div>
+      <div class="game-card-arrow">›</div>
+    </div>
+  </button>
   <div class="spacer"></div>
+</div>
+
+<!-- ════════════════════ RACERBANE ════════════════════ -->
+<div class="screen" id="racerbane">
+  <div id="app" class="wrap"></div>
+  <div id="modal"></div>
 </div>
 
 <!-- ════════════════════ MENU (SCHOCKEN) ════════════════════ -->
@@ -1319,15 +1460,19 @@ function beginTurn() {
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  const kniffelScreens  = ['kMenu','kHandoff','kGame','kScore','kShared','kEnd'];
-  const imposterScreens = ['iMenu','iReveal','iDiscuss','iVote','iGuess','iResult'];
-  const werwolfScreens  = ['wMenu','wNarrator','wRoles','wReveal','wNight','wDay','wJaeger','wEnd'];
-  const isKniffel  = kniffelScreens.includes(id);
-  const isImposter = imposterScreens.includes(id);
-  const isWerwolf  = werwolfScreens.includes(id);
-  document.body.classList.toggle('kniffel',  isKniffel);
-  document.body.classList.toggle('imposter', isImposter);
-  document.body.classList.toggle('werwolf',  isWerwolf);
+  const kniffelScreens   = ['kMenu','kHandoff','kGame','kScore','kShared','kEnd'];
+  const imposterScreens  = ['iMenu','iReveal','iDiscuss','iVote','iGuess','iResult'];
+  const werwolfScreens   = ['wMenu','wNarrator','wRoles','wReveal','wNight','wDay','wJaeger','wEnd'];
+  const racerbaneScreens = ['racerbane'];
+  const isKniffel   = kniffelScreens.includes(id);
+  const isImposter  = imposterScreens.includes(id);
+  const isWerwolf   = werwolfScreens.includes(id);
+  const isRacerbane = racerbaneScreens.includes(id);
+  document.body.classList.toggle('kniffel',   isKniffel);
+  document.body.classList.toggle('imposter',  isImposter);
+  document.body.classList.toggle('werwolf',   isWerwolf);
+  document.body.classList.toggle('racerbane', isRacerbane);
+  if(!isRacerbane){ document.body.style.overflow=''; }
   const menuScreens = ['handoff','game','reveal','phaseEnd','gameOver',
     'kHandoff','kGame','kScore','kShared','kEnd',
     'iReveal','iDiscuss','iVote','iGuess','iResult',
@@ -3640,6 +3785,211 @@ function wPlayAgain() {
   prevAll.forEach(n=>wAddField(n));
   wUpdateNextBtn();
   showScreen('wMenu');
+}
+
+// ══════════════════════════════════════════════
+// RACERBANE
+// ══════════════════════════════════════════════
+function gotoRacerbane() {
+  S = {phase:"setup",count:4,names:["","","","","","","","",""]};
+  render();
+  showScreen('racerbane');
+}
+
+const SUITS=[["♠",0],["♥",1],["♦",1],["♣",0]];
+const RANKS=["A","2","3","4","5","6","7","8","9","10","B","D","K"];
+const WORD={A:"ein Ass",B:"einen Buben",D:"eine Dame",K:"einen König"};
+const rankWord=r=>WORD[r]||("eine "+r);
+
+const POS=[
+  [2,1],[3,1],[4,1],[5,1],
+  [6,2],[6,3],
+  [5,4],[4,4],[3,4],[2,4],
+  [1,3],[1,2],
+  [3,2],[3,3]
+];
+const VAL=["1","2","3","4","½ Hals","Ganz","1","2","3","4","½ Hals","Ganz","Ganz verteilen","Ganz trinken"];
+
+let S={phase:"setup",count:4,names:["","","","","","","","",""]};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function cardFace(c,extra=""){
+  const red=SUITS.find(s=>s[0]===c.s)[1]?" red":"";
+  return `<div class="card face${red} ${extra}"><span class="c1">${c.r}<br>${c.s}</span><span class="r">${c.r}</span><span class="s">${c.s}</span><span class="c2">${c.r}<br>${c.s}</span></div>`;
+}
+const $=id=>document.getElementById(id);
+const rbHeader=(extra="")=>`<div class="row between"><h1 style="font-size:24px">⚔️ Racerbane</h1>${extra}</div><div class="flag"></div>`;
+
+function setup(){
+  document.body.style.overflow=''; $("app").removeAttribute('style');
+  let names="";
+  for(let i=0;i<S.count;i++) names+=`<input placeholder="Spieler ${i+1}" value="${esc(S.names[i])}" oninput="S.names[${i}]=this.value">`;
+  $("app").innerHTML=`${rbHeader()}
+  <div class="panel">
+    <div class="row between"><b>Spieler</b>
+      <div class="step"><button onclick="setCount(-1)">−</button><b>${S.count}</b><button onclick="setCount(1)">+</button></div>
+    </div>
+    <div style="margin-top:10px">${names}</div>
+  </div>
+  <button class="big" onclick="rbStart()">Rennen starten ⚔️</button>
+  <div class="panel mut">
+    <b style="color:var(--rb-text)">So geht's</b><br>
+    1. Das Handy geht reihum: Jeder sieht einmal seine 4 Karten und muss sie sich merken.<br>
+    2. Die Karten der Strecke werden im Kreis aufgedeckt.<br>
+    3. Wer den Wert hat, verteilt. Glaubt jemand, dass gelogen wird: „Er/Sie lügt!" drücken.<br>
+    4. Vor dem Finale sagt jeder reihum seine Karten an.
+  </div>
+  <button class="big sec" style="margin-top:8px" onclick="showScreen('home')">← Hauptmenü</button>`;
+}
+function setCount(d){S.count=Math.max(2,Math.min(9,S.count+d));setup()}
+
+function rbStart(){
+  const deck=shuffle(RANKS.flatMap(r=>SUITS.map(s=>({r,s:s[0]}))));
+  S.players=[];
+  for(let i=0;i<S.count;i++) S.players.push({name:(S.names[i]||"").trim()||"Spieler "+(i+1),hand:deck.splice(0,4)});
+  S.track=deck.splice(0,14).map(c=>({...c,open:false}));
+  S.cur=0;S.isOpen=false;S.dealIdx=0;S.showing=false;S.callIdx=0;S.callShown=false;S.phase="deal";
+  render();
+}
+
+function deal(){
+  document.body.style.overflow=''; $("app").removeAttribute('style');
+  const p=S.players[S.dealIdx];
+  $("app").innerHTML=rbHeader()+(!S.showing?`
+    <div class="panel" style="text-align:center;padding:30px 16px">
+      <div class="mut">Spieler ${S.dealIdx+1} von ${S.players.length}</div>
+      <h2 style="font-size:26px;margin:10px 0 6px">Gib das Handy an<br>${esc(p.name)}</h2>
+      <div class="hand" style="margin:18px 0">${'<div class="card back"></div>'.repeat(4)}</div>
+      <button class="big" onclick="S.showing=true;render()">Ich bin ${esc(p.name)} – Karten zeigen</button>
+    </div>`:`
+    <div class="panel" style="text-align:center">
+      <h2>${esc(p.name)}, merk dir deine Karten!</h2>
+      <div class="hand" style="margin:18px 0">${p.hand.map(c=>cardFace(c,"flip")).join("")}</div>
+      <button class="big" onclick="nextDeal()">Gemerkt – verdecken &amp; weitergeben</button>
+    </div>`);
+}
+function nextDeal(){S.showing=false;S.dealIdx++;if(S.dealIdx>=S.players.length)S.phase="track";render()}
+
+function rbBoard(){
+  return `<div class="board">${S.track.map((c,i)=>{
+    const [r,col]=POS[i];
+    const isMid=i>=12;
+    const style=`grid-row:${r};grid-column:${col};position:relative`;
+    const cls=isMid?"mid":"";
+    const canTap=S.phase==="track"||S.phase==="finale";
+    const isNext=canTap&&i===S.cur&&!S.isOpen&&(i<12||S.phase==="finale");
+    const inner=c.open?cardFace(c,i===S.cur&&S.isOpen?"flip":""):`<div class="card back ${isNext?"next":""}"></div>`;
+    return `<div class="${cls}" style="${style}" ${isNext?'onclick="reveal()"':""}>${inner}<span class="badge">${VAL[i]}</span></div>`;
+  }).join("")}</div>`;
+}
+
+function track(){
+  document.body.style.overflow='hidden';
+  $("app").style.cssText="display:flex;flex-direction:column;height:100svh;padding:10px 14px 8px;overflow:hidden;max-width:520px;margin:0 auto";
+  let action;
+  if(!S.isOpen){
+    action=`<button class="big" style="width:100%" onclick="reveal()">Karte ${S.cur+1} von 12 aufdecken</button>`;
+  }else{
+    const c=S.track[S.cur];
+    action=`<div style="text-align:center;padding:2px 0 4px">
+      <span class="mut" style="font-size:13px">Wer hat <b style="color:var(--rb-acc)">${rankWord(c.r)}</b>? · Wert: <b style="color:var(--rb-acc)">${VAL[S.cur]}</b></span>
+    </div>
+    <div class="row" style="gap:8px">
+      <button class="big lie" style="flex:1;font-size:15px;padding:12px 6px" onclick="lieSheet()">Er/Sie lügt! 🗡️</button>
+      <button class="big" style="flex:1;font-size:15px;padding:12px 6px" onclick="nextCard()">${S.cur>=11?"→ Ansagen":"Nächste →"}</button>
+    </div>`;
+  }
+  $("app").innerHTML=rbHeader(`<button class="ghost" onclick="rbAbort()">Abbrechen</button>`)
+    +`<div class="game-board-wrap">${rbBoard()}</div>`
+    +`<div style="flex-shrink:0;padding-top:4px">${action}</div>`;
+}
+function reveal(){if(S.isOpen)return;S.track[S.cur].open=true;S.isOpen=true;render()}
+function nextCard(){
+  if(S.cur>=11){S.phase="call";S.callIdx=0;S.callShown=false;S.isOpen=false;S.cur=12;render();return}
+  S.cur++;S.isOpen=false;render();
+}
+function rbAbort(){if(confirm("Spiel wirklich abbrechen?")){document.body.style.overflow='';$("app").removeAttribute('style');showScreen('home')}}
+
+function lieSheet(){
+  $("modal").innerHTML=`<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="sheet">
+    <h2>Wer lügt? 🗡️</h2>
+    <p class="mut" style="margin-top:0">Tippe auf den Spieler, der gerade verteilt hat.</p>
+    <div class="players">${S.players.map((p,i)=>`<button onclick="rbCheck(${i})">${esc(p.name)}</button>`).join("")}</div>
+    <button class="ghost" style="width:100%;margin-top:10px" onclick="closeModal()">Abbrechen</button>
+  </div></div>`;
+}
+function rbCheck(pi){
+  const p=S.players[pi],c=S.track[S.cur];
+  const hits=p.hand.filter(h=>h.r===c.r);
+  $("modal").innerHTML=`<div class="overlay"><div class="sheet" style="text-align:center">
+    ${hits.length?`
+      <h2 class="ok" style="font-size:26px">✓ Keine Lüge!</h2>
+      <p>${esc(p.name)} hat ${rankWord(c.r)}:</p>
+      <div class="row" style="justify-content:center;margin:12px 0">${hits.map(h=>`<div style="width:70px">${cardFace(h,"flip")}</div>`).join("")}</div>`
+    :`
+      <h2 class="bad" style="font-size:26px">✗ Gelogen!</h2>
+      <p>${esc(p.name)} hat kein${["A","B","K"].includes(c.r)?"en":"e"} ${c.r}.</p>`}
+    <button class="big" style="margin-top:10px" onclick="closeModal()">OK</button>
+  </div></div>`;
+}
+function closeModal(){$("modal").innerHTML="";render()}
+
+function call(){
+  document.body.style.overflow=''; $("app").removeAttribute('style');
+  const p=S.players[S.callIdx];
+  $("app").innerHTML=rbHeader(`<button class="ghost" onclick="rbAbort()">Abbrechen</button>`)+`
+  <div class="panel" style="text-align:center">
+    <div class="mut">Vor dem Finale · ${S.callIdx+1} von ${S.players.length}</div>
+    <h2 style="font-size:24px;margin:8px 0">${esc(p.name)}, sag deine 4 Karten an!</h2>
+    <div class="hand" style="margin:16px 0">${S.callShown?p.hand.map(c=>cardFace(c,"flip")).join(""):'<div class="card back"></div>'.repeat(4)}</div>
+    ${S.callShown
+      ?`<button class="big" onclick="nextCall()">${S.callIdx>=S.players.length-1?"Zum Finale ⚔️":"Nächster Spieler"}</button>`
+      :`<button class="big" onclick="S.callShown=true;render()">Angesagt – aufdecken</button>`}
+  </div>`;
+}
+function nextCall(){
+  S.callShown=false;S.callIdx++;
+  if(S.callIdx>=S.players.length){S.phase="finale";S.cur=12;S.isOpen=false}
+  render();
+}
+
+function finale(){
+  document.body.style.overflow='hidden';
+  $("app").style.cssText="display:flex;flex-direction:column;height:100svh;padding:10px 14px 8px;overflow:hidden;max-width:520px;margin:0 auto";
+  let action;
+  if(!S.isOpen){
+    action=`<button class="big" style="width:100%" onclick="reveal()">Mittlere Karte ${S.cur-11} von 2 aufdecken</button>`;
+  }else{
+    const c=S.track[S.cur];
+    const who=S.players.filter(p=>p.hand.some(h=>h.r===c.r)).map(p=>esc(p.name));
+    action=`<div style="text-align:center;padding:2px 0 4px">
+      <span class="mut" style="font-size:13px">${rankWord(c.r).replace(/^e/,"E")}: <b style="color:var(--rb-text)">${who.length?who.join(", "):"Niemand"}</b></span>
+    </div>
+    <button class="big" style="width:100%" onclick="${S.cur>=13?"S.phase='end';render()":"S.cur++;S.isOpen=false;render()"}"> ${S.cur>=13?"Zum Ziel 🏁":"Nächste mittlere Karte"}</button>`;
+  }
+  $("app").innerHTML=rbHeader(`<button class="ghost" onclick="rbAbort()">Abbrechen</button>`)
+    +`<div class="game-board-wrap">${rbBoard()}</div>`
+    +`<div style="flex-shrink:0;padding-top:4px">${action}</div>`;
+}
+
+function end(){
+  document.body.style.overflow=''; $("app").removeAttribute('style');
+  $("app").innerHTML=rbHeader()+`
+  <h2>🏁 Ziel!</h2>
+  ${rbBoard()}
+  <div class="panel"><h2>Alle Hände</h2>
+  ${S.players.map(p=>`<div style="margin-bottom:10px"><b>${esc(p.name)}</b><div class="mini">${p.hand.map(c=>cardFace(c)).join("")}</div></div>`).join("")}
+  </div>
+  <button class="big" onclick="rbStart()">Neues Rennen (gleiche Spieler)</button>
+  <div style="height:10px"></div>
+  <button class="big sec" onclick="showScreen('home')">← Hauptmenü</button>`;
+}
+
+function render(){
+  const isGame=S.phase==='track'||S.phase==='finale';
+  if(!isGame){document.body.style.overflow='';$("app").removeAttribute('style')}
+  ({setup,deal,track,call,finale,end})[S.phase]();
 }
 </script>
 </body>
